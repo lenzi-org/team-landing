@@ -10,17 +10,25 @@
   <meta property="og:title" content="SHA — Three engineers. The whole stack." />
   <meta property="og:description" content="Full-stack & DevOps, AI and computer science in one team. Already live: Osify, 200,000+ medical profiles. Lenzi, 100,000+ users. Bring us the hard part." />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fa_IR" />
   <!-- TODO(deploy): once the domain is known, make og:image absolute (https://<domain>/assets/og.jpg) and add og:url + canonical. -->
   <meta property="og:image" content="assets/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/og.jpg" />
+  <!-- TODO(deploy): make these absolute too once the domain is known. -->
+  <link rel="alternate" hreflang="en" href="./" />
+  <link rel="alternate" hreflang="fa" href="fa/" />
+  <link rel="alternate" hreflang="x-default" href="./" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060708'/%3E%3Ccircle cx='30' cy='50' r='9' fill='%2338d9f5'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%237cf29a'/%3E%3Ccircle cx='70' cy='50' r='9' fill='%23ffb547'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Only the glyphs of the «فارسی» language button -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500&text=%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
@@ -39,7 +47,10 @@
       <a href="#team">Team</a>
       <a href="#services">Services</a>
     </nav>
-    <a class="btn btn--small" href="#contact">Start a project</a>
+    <div class="nav__end">
+      <a class="nav__lang" href="fa/" hreflang="fa" lang="fa" dir="rtl">فارسی</a>
+      <a class="btn btn--small" href="#contact">Start a project</a>
+    </div>
   </header>
 
   <main id="top">

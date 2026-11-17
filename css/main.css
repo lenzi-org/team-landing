@@ -27,10 +27,10 @@ strong { color: var(--text); font-weight: 600; }
 .muted { color: var(--dim); }
 
 .skip {
-  position: absolute; left: -9999px; top: 12px; z-index: 100;
+  position: absolute; inset-inline-start: -9999px; top: 12px; z-index: 100;
   padding: 10px 16px; background: var(--text); color: var(--bg); border-radius: 8px;
 }
-.skip:focus { left: 12px; }
+.skip:focus { inset-inline-start: 12px; }
 
 :focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; border-radius: 6px; }
 
@@ -73,7 +73,7 @@ strong { color: var(--text); font-weight: 600; }
 .btn--ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
 .btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--text); }
 .btn--small { padding: 10px 18px; font-size: var(--fs-xs); }
-.btn--icon { gap: 12px; padding-left: 22px; }
+.btn--icon { gap: 12px; padding-inline-start: 22px; }
 .btn__icon { width: 20px; height: 20px; flex: none; display: block; }
 
 /* ---------- Nav ---------- */
@@ -94,6 +94,13 @@ strong { color: var(--text); font-weight: 600; }
 .nav__links { display: flex; gap: 32px; font-size: var(--fs-sm); color: var(--muted); }
 .nav__links a { transition: color 0.2s; }
 .nav__links a:hover { color: var(--text); }
+.nav__end { display: flex; align-items: center; gap: 14px; }
+.nav__lang {
+  font-family: "Vazirmatn", var(--font-body); font-size: var(--fs-xs); font-weight: 500; color: var(--muted);
+  padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: color 0.2s, box-shadow 0.2s;
+}
+.nav__lang:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 @media (max-width: 720px) { .nav__links { display: none; } }
 
 /* ---------- Hero ---------- */
@@ -125,14 +132,14 @@ strong { color: var(--text); font-weight: 600; }
   margin-top: clamp(56px, 9vh, 104px);
   border-top: 1px solid var(--line);
 }
-.stat { padding: 22px 20px 0 0; }
-.stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+.stat { padding-block-start: 22px; padding-inline-end: 20px; }
+.stat + .stat { padding-inline-start: 20px; border-inline-start: 1px solid var(--line); }
 .stat dt { font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.04em; order: 2; }
 .stat { display: flex; flex-direction: column-reverse; gap: 6px; }
 .stat dd { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2xl); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; }
 }
 
@@ -189,8 +196,8 @@ strong { color: var(--text); font-weight: 600; }
 .device--browser img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .device--phone { border-radius: 26px; padding: 6px; background: #000; }
 .device--phone img { border-radius: 20px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
-.device--float { position: absolute; width: 27%; right: -5%; bottom: -2%; }
-.case--flip .device--float { right: auto; left: -5%; }
+.device--float { position: absolute; width: 27%; inset-inline-end: -5%; bottom: -2%; }
+.case--flip .device--float { inset-inline-end: auto; inset-inline-start: -5%; }
 
 .case__index { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--case-accent, var(--muted)); }
 .case__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2xl); letter-spacing: -0.035em; line-height: 1; margin-top: 14px; }
@@ -214,8 +221,8 @@ strong { color: var(--text); font-weight: 600; }
 @media (max-width: 900px) {
   .case { grid-template-columns: 1fr; }
   .case--flip .case__media { order: 0; }
-  .device--float { width: 30%; right: -2%; }
-  .case--flip .device--float { left: -2%; }
+  .device--float { width: 30%; inset-inline-end: -2%; }
+  .case--flip .device--float { inset-inline-start: -2%; }
 }
 
 /* ---------- Launch pages ---------- */
@@ -376,3 +383,57 @@ strong { color: var(--text); font-weight: 600; }
   .js .reveal { opacity: 1; transform: none; }
   .marquee__track { animation: none; }
 }
+
+/* ---------- Persian (/fa, dir="rtl") ----------
+   The page mirrors through logical properties above. Three things stay
+   physical on purpose: the pinned team scenes (portrait drawn left on the
+   canvas, card right, captions bottom-left), the frame-player HUD, and the
+   browser-chrome mock-up. Persian is a joined script, so every letter-spacing
+   goes to 0 and the tight Latin display line-heights open up. */
+html[lang="fa"] {
+  --font-display: "Space Grotesk", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Vazirmatn", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs-display: clamp(2.6rem, 1.2rem + 5.2vw, 6.25rem);
+}
+html[lang="fa"] body { line-height: 1.9; }
+[dir="rtl"] :is(.eyebrow, .btn, .section-title, .hero__title, .stat dt, .stat dd, .scroll-hint, .marquee li,
+  .case__index, .case__title, .case__metric span, .case__metric small, .tags li, .launch__title,
+  .cap__k, .cap__t, .person__k, .person__name, .card__n, .card h3, .contact__title, .nav__lang) { letter-spacing: 0; }
+[dir="rtl"] :is(.eyebrow, .case__index, .person__k, .card__n, .stat dt) { font-size: 0.8125rem; }
+[dir="rtl"] .tags li { font-size: 12.5px; }
+[dir="rtl"] .hero__title { line-height: 1.22; }
+[dir="rtl"] .section-title { line-height: 1.3; }
+[dir="rtl"] .case__title, [dir="rtl"] .person__name { line-height: 1.35; }
+[dir="rtl"] .case__metric span { line-height: 1.1; }
+[dir="rtl"] .stat dd { line-height: 1.15; }
+[dir="rtl"] .cap__t { line-height: 1.4; }
+[dir="rtl"] .card h3 { line-height: 1.45; }
+[dir="rtl"] .contact__title { line-height: 1.35; }
+[dir="rtl"] .launch__title { line-height: 1.4; }
+
+/* Hero: no text on the canvas, so mirror it; the streams now flow right → left
+   and the copy sits on the right, over a veil darkened from the right. */
+[dir="rtl"] .hero .scene__canvas, [dir="rtl"] .hero__video { transform: scaleX(-1); }
+@media (min-width: 1100px) {
+  [dir="rtl"] .hero__veil {
+    background:
+      linear-gradient(270deg, rgba(6,7,8,0.62) 0%, rgba(6,7,8,0.38) 42%, rgba(6,7,8,0) 68%),
+      linear-gradient(180deg, rgba(6,7,8,0.4) 0%, rgba(6,7,8,0) 22%, rgba(6,7,8,0) 62%, var(--bg) 100%);
+  }
+}
+
+/* The marquee animates to the left; keep its track left-to-right. */
+[dir="rtl"] .marquee { direction: ltr; }
+/* Browser-chrome mock-up stays left-to-right, like a real browser bar. */
+[dir="rtl"] .device__bar { direction: ltr; }
+/* Captions stay bottom-left (the canvas keeps that corner clear); hug the text so
+   right-aligned Persian does not drift toward the portrait. */
+[dir="rtl"] .cap { width: max-content; max-width: 100%; }
+/* Code captions (dir="ltr") line up with the Persian line under them. */
+[dir="rtl"] .cap [dir="ltr"] { text-align: right; }
+/* The small mono labels carry Persian here: JetBrains Mono's wide spaces split
+   the words apart, so they use the body face; real code lines (dir="ltr") stay mono. */
+[dir="rtl"] :is(.eyebrow, .case__index, .person__k, .tags li, .card__n, .scroll-hint, .cap__k:not([dir="ltr"])) { font-family: var(--font-body); }
+/* Persian digits come from Vazirmatn; its tabular figures are very wide. */
+[dir="rtl"] :is(.stat dd, .case__metric span) { font-family: var(--font-body); font-variant-numeric: normal; }

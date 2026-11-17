@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Every path below is relative to /fa/, so /fa (no slash) must become /fa/ first. -->
+  <script>(function(){var p=location.pathname;if(/\/fa$/.test(p))location.replace(p+"/"+location.search+location.hash)})();</script>
+  <title>SHA — سه مهندس. فول‌استک، هوش مصنوعی، الگوریتم.</title>
+  <meta name="description" content="یک تیم سه‌نفره برای فول‌استک و DevOps، هوش مصنوعی و علوم کامپیوتر. اُسیفای (بیش از ۲۰۰ هزار پروفایل پزشکی) و لنزی (بیش از ۱۰۰ هزار کاربر) را ما ساخته‌ایم. سخت‌ترین بخش کار را به ما بسپارید." />
+  <meta name="theme-color" content="#060708" />
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__engineReady)document.documentElement.classList.remove("js")},4000);</script>
+  <meta property="og:title" content="SHA — سه مهندس. همه‌ی لایه‌ها." />
+  <meta property="og:description" content="فول‌استک و DevOps، هوش مصنوعی و علوم کامپیوتر در یک تیم. همین حالا فعال: اُسیفای با بیش از ۲۰۰ هزار پروفایل پزشکی و لنزی با بیش از ۱۰۰ هزار کاربر. سخت‌ترین بخش کار را به ما بسپارید." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <!-- TODO(deploy): once the domain is known, make og:image and the alternates absolute and add og:url + canonical. -->
+  <meta property="og:image" content="../assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="../assets/og.jpg" />
+  <link rel="alternate" hreflang="en" href="../" />
+  <link rel="alternate" hreflang="fa" href="./" />
+  <link rel="alternate" hreflang="x-default" href="../" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060708'/%3E%3Ccircle cx='30' cy='50' r='9' fill='%2338d9f5'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%237cf29a'/%3E%3Ccircle cx='70' cy='50' r='9' fill='%23ffb547'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <a class="skip" href="#work">رفتن به محتوا</a>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" data-nav>
+    <a class="brand" href="#top" aria-label="SHA — صفحه‌ی اصلی">
+      <span class="brand__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__word">SHA</span>
+    </a>
+    <nav class="nav__links" aria-label="منوی اصلی">
+      <a href="#work">نمونه‌کارها</a>
+      <a href="#team">تیم</a>
+      <a href="#services">خدمات</a>
+    </nav>
+    <div class="nav__end">
+      <a class="nav__lang" href="../" hreflang="en" lang="en" dir="ltr">English</a>
+      <a class="btn btn--small" href="#contact">شروع پروژه</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" data-scene="hero" data-progress>
+      <canvas class="scene__canvas" aria-hidden="true"></canvas>
+      <video class="hero__video" data-hf-slot="hero-loop" muted loop playsinline preload="none" hidden></video>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__inner wrap">
+        <p class="eyebrow hero-in">
+          <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
+          فول‌استک و DevOps · هوش مصنوعی · علوم کامپیوتر
+        </p>
+        <h1 class="hero__title hero-in">
+          <span class="line">سه مهندس.</span>
+          <span class="line line--grad">همه‌ی لایه‌ها.</span>
+        </h1>
+        <p class="hero__sub hero-in">
+          یک تیم برای زیرساخت، هوش مصنوعی و الگوریتم، از طراحی تا انتشار. همین حالا فعال‌اند:
+          یک پلتفرم سلامت با <strong>بیش از ۲۰۰ هزار پروفایل پزشکی</strong> و یک دستیار درسی
+          هوش مصنوعی با <strong>بیش از ۱۰۰ هزار کاربر</strong>. سخت‌ترین بخش کار را به ما بسپارید.
+        </p>
+        <div class="hero__cta hero-in">
+          <a class="btn" href="#contact">شروع پروژه <span aria-hidden="true">←</span></a>
+          <a class="btn btn--ghost" href="#work">دیدن نمونه‌کارها</a>
+        </div>
+      </div>
+
+      <dl class="stats wrap hero-in" aria-label="به زبان عدد">
+        <div class="stat">
+          <dt>پروفایل پزشکی در اُسیفای</dt>
+          <dd><span data-count-to="200000" data-suffix="+">۲۰۰٬۰۰۰+</span></dd>
+        </div>
+        <div class="stat">
+          <dt>کاربر لنزی</dt>
+          <dd><span data-count-to="100000" data-suffix="+">۱۰۰٬۰۰۰+</span></dd>
+        </div>
+        <div class="stat">
+          <dt>محصول منتشرشده</dt>
+          <dd><span data-count-to="4">۴</span></dd>
+        </div>
+        <div class="stat">
+          <dt>تخصص، یک تیم</dt>
+          <dd><span data-count-to="3">۳</span></dd>
+        </div>
+      </dl>
+
+      <div class="scroll-hint" aria-hidden="true"><span></span>اسکرول</div>
+    </section>
+
+    <!-- ============================== STACK MARQUEE ============================== -->
+    <section class="marquee" aria-label="فناوری‌هایی که با آن‌ها کار می‌کنیم">
+      <div class="marquee__track">
+        <ul>
+          <li>Django</li><li class="sep">◆</li>
+          <li>Next.js</li><li class="sep">◆</li>
+          <li>Docker</li><li class="sep">◆</li>
+          <li>Kubernetes</li><li class="sep">◆</li>
+          <li>PyTorch</li><li class="sep">◆</li>
+          <li>بینایی ماشین</li><li class="sep">◆</li>
+          <li>مدل‌های زبانی</li><li class="sep">◆</li>
+          <li>CI/CD</li><li class="sep">◆</li>
+          <li>الگوریتم</li><li class="sep">◆</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Django</li><li class="sep">◆</li>
+          <li>Next.js</li><li class="sep">◆</li>
+          <li>Docker</li><li class="sep">◆</li>
+          <li>Kubernetes</li><li class="sep">◆</li>
+          <li>PyTorch</li><li class="sep">◆</li>
+          <li>بینایی ماشین</li><li class="sep">◆</li>
+          <li>مدل‌های زبانی</li><li class="sep">◆</li>
+          <li>CI/CD</li><li class="sep">◆</li>
+          <li>الگوریتم</li><li class="sep">◆</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== WORK ============================== -->
+    <section class="work" id="work">
+      <header class="section-head wrap">
+        <p class="eyebrow reveal">نمونه‌کارها</p>
+        <h2 class="section-title reveal">ماکت نیستند. <span class="muted">محصول‌اند، با کاربر واقعی.</span></h2>
+      </header>
+
+      <!-- Osify -->
+      <article class="case wrap" data-progress style="--case-accent: var(--infra)">
+        <div class="case__media reveal">
+          <div class="device device--browser">
+            <div class="device__bar"><i></i><i></i><i></i><span>osifyai.com/en</span></div>
+            <img src="../assets/work/osify-desktop.webp" alt="صفحه‌ی اصلی اُسیفای: پیدا کردن و رزرو پزشک مناسب در چند دقیقه" loading="lazy" width="1440" height="900" />
+          </div>
+          <div class="device device--phone device--float">
+            <img src="../assets/work/osify-mobile.webp" alt="اُسیفای روی موبایل" loading="lazy" width="390" height="844" />
+          </div>
+        </div>
+        <div class="case__body">
+          <p class="case__index reveal">۰۱ — پلتفرم سلامت</p>
+          <h3 class="case__title reveal">اُسیفای</h3>
+          <p class="case__metric reveal"><span data-count-to="200000" data-suffix="+">۲۰۰٬۰۰۰+</span><small>پروفایل پزشکی</small></p>
+          <p class="case__text reveal">
+            جست‌وجوی پزشک و نوبت‌دهی آنلاین. بیمار متخصص تأییدشده را بر اساس شهر و تخصص پیدا
+            می‌کند، پروفایل‌ها را مقایسه می‌کند و در چند دقیقه نوبت می‌گیرد. یک پلتفرم به سه زبان
+            انگلیسی، آلمانی و فارسی، با وبلاگ سلامتِ داخلی.
+          </p>
+          <ul class="tags reveal"><li>جست‌وجو و نوبت‌دهی</li><li>EN · DE · FA</li><li>وبلاگ سلامت</li></ul>
+          <a class="case__link reveal" href="https://osifyai.com/" target="_blank" rel="noopener">دیدن osifyai.com <span aria-hidden="true">↖</span></a>
+        </div>
+      </article>
+
+      <!-- Lenzi -->
+      <article class="case case--flip wrap" data-progress style="--case-accent: var(--ai)">
+        <div class="case__media reveal">
+          <div class="device device--browser">
+            <div class="device__bar"><i></i><i></i><i></i><span>lenzi.app</span></div>
+            <img src="../assets/work/lenzi-desktop.webp" alt="صفحه‌ی اصلی لنزی: دستیار درسی هوش مصنوعی" loading="lazy" width="1440" height="900" />
+          </div>
+          <div class="device device--phone device--float">
+            <img src="../assets/work/lenzi-mobile.webp" alt="لنزی روی موبایل" loading="lazy" width="390" height="844" />
+          </div>
+        </div>
+        <div class="case__body">
+          <p class="case__index reveal">۰۲ — هوش مصنوعی در آموزش</p>
+          <h3 class="case__title reveal">لنزی</h3>
+          <p class="case__metric reveal"><span data-count-to="100000" data-suffix="+">۱۰۰٬۰۰۰+</span><small>کاربر</small></p>
+          <p class="case__text reveal">
+            دستیار درسی هوش مصنوعی برای پایه‌های دهم تا دوازدهم، همه‌ی درس‌ها، تا آمادگی کنکور.
+            دانش‌آموز از تمرین عکس می‌گیرد؛ لنزی حلش می‌کند و مفهومش را قدم‌به‌قدم یاد می‌دهد.
+            معلم امتحان را به لنزی می‌سپارد: برگزارش می‌کند، برگه‌ها را تصحیح می‌کند و کارنامه‌ی
+            تحلیلی می‌سازد.
+          </p>
+          <ul class="tags reveal"><li>عکس ← راه‌حل</li><li>تصحیح خودکار</li><li>کارنامه‌ی تحلیلی</li></ul>
+          <a class="case__link reveal" href="https://lenzi.app" target="_blank" rel="noopener">دیدن lenzi.app <span aria-hidden="true">↖</span></a>
+        </div>
+      </article>
+
+      <!-- Launch pages -->
+      <div class="launches wrap">
+        <header class="launches__head">
+          <p class="case__index reveal">۰۳ — صفحه‌های معرفی سینمایی</p>
+          <h3 class="case__title reveal">اسکرول، دوربین است.</h3>
+          <p class="case__text reveal">
+            صفحه‌های معرفی که با اسکرول، محصول را تکه‌تکه باز می‌کنند: دنباله‌های ۲۴۰ فریمی که
+            هم‌زمان با اسکرول جلو و عقب می‌روند. برای سخت‌افزاری که باید پیش از اولین کلیک، گران به
+            نظر برسد.
+          </p>
+        </header>
+
+        <article class="launch" data-progress style="--case-accent: var(--cs)">
+          <div class="frame-player reveal" data-frames="../assets/work/obsidian/" data-count="48" data-pad="3" data-ext="webp" data-poster="../assets/work/obsidian/001.webp">
+            <canvas aria-hidden="true"></canvas>
+            <img class="frame-player__poster" src="../assets/work/obsidian/001.webp" alt="کیبورد OBSIDIAN R1، لایه به لایه باز شده" loading="lazy" />
+            <span class="frame-player__hud" dir="ltr">FRAME <b data-frame-label>001</b> / 240</span>
+          </div>
+          <div class="launch__body">
+            <h4 class="launch__title reveal">OBSIDIAN R1</h4>
+            <p class="launch__text reveal">یک کیبورد مکانیکی آلومینیومی ۷۵٪. اسکرول کنید تا به شش لایه‌اش باز شود.</p>
+            <a class="case__link reveal" href="https://keyboard-hs.netlify.app/" target="_blank" rel="noopener">دیدن صفحه <span aria-hidden="true">↖</span></a>
+          </div>
+        </article>
+
+        <article class="launch" data-progress style="--case-accent: var(--cs)">
+          <div class="frame-player reveal" data-frames="../assets/work/chronos/" data-count="48" data-pad="3" data-ext="webp" data-poster="../assets/work/chronos/001.webp">
+            <canvas aria-hidden="true"></canvas>
+            <img class="frame-player__poster" src="../assets/work/chronos/001.webp" alt="ساعت CHRONOS 1853 PR100، باز شده به ۱۸۷ قطعه" loading="lazy" />
+            <span class="frame-player__hud" dir="ltr">FRAME <b data-frame-label>001</b> / 240</span>
+          </div>
+          <div class="launch__body">
+            <h4 class="launch__title reveal">CHRONOS 1853 · PR100</h4>
+            <p class="launch__text reveal">معرفی یک ساعت رسمی: ۱۸۷ قطعه که با اسکرول، فریم به فریم از هم باز و دوباره سوار می‌شوند.</p>
+            <a class="case__link reveal" href="https://watch-hs.netlify.app/" target="_blank" rel="noopener">دیدن صفحه <span aria-hidden="true">↖</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== TEAM ============================== -->
+    <section class="team-intro wrap" id="team">
+      <p class="eyebrow reveal">تیم</p>
+      <h2 class="section-title reveal">سه تخصص.<br /><span class="muted">یک مسیر.</span></h2>
+      <p class="lead reveal">
+        زیرساخت، مدل‌هایی که می‌بینند و استدلال می‌کنند، و الگوریتم‌هایی که زیر هر دو کار می‌کنند.
+        هر لایه یک مسئول دارد. اسکرول کنید و با آن‌ها آشنا شوید.
+      </p>
+    </section>
+
+    <!-- 01 · Samim — Infrastructure scene -->
+    <section class="scene scene--infra" data-scene="servers" data-progress
+             data-accent="#38d9f5" data-portrait="../assets/team/samim.webp"
+             aria-labelledby="samim-name" style="--accent: var(--infra); --accent-rgb: var(--infra-rgb)">
+      <div class="scene__sticky">
+        <canvas class="scene__canvas" aria-hidden="true"></canvas>
+        <div class="scene__captions" aria-hidden="true">
+          <div class="cap" data-from="0" data-to="0.2"><p class="cap__k">۰۱ / زیرساخت</p><p class="cap__t">همه‌چیز با یک سرور شروع می‌شود.</p></div>
+          <div class="cap" data-from="0.2" data-to="0.45"><p class="cap__k" dir="ltr">load balancer → app → cache → db</p><p class="cap__t">بعد درخواست‌ها سرازیر می‌شوند.</p></div>
+          <div class="cap" data-from="0.45" data-to="0.66"><p class="cap__k" dir="ltr">kubectl scale · 3 → 12 pods</p><p class="cap__t">ترافیک بالا می‌زند. کلاستر خودش بزرگ می‌شود.</p></div>
+          <div class="cap" data-from="0.66" data-to="0.8"><p class="cap__k" dir="ltr">git push → production</p><p class="cap__t">و پشت هر انتشار —</p></div>
+        </div>
+        <article class="person" data-from="0.8" data-to="1.01">
+          <p class="person__k">۰۱ · فول‌استک و DevOps</p>
+          <h3 class="person__name" id="samim-name">سمیم ثنایی</h3>
+          <p class="person__bio">
+            سمیم مسیر کد تا سرور اصلی را در دست دارد. با Django و Next.js می‌سازد، با Docker
+            بسته‌بندی می‌کند، روی Kubernetes اجرا می‌کند و بقیه را با CI/CD خودکار می‌کند.
+            انتشارها بی‌دردسر می‌مانند، حتی وقتی ترافیک دیگر مؤدب نیست.
+          </p>
+          <ul class="tags"><li>Django</li><li>Next.js</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 · Hooman — Vision / AI scene -->
+    <section class="scene scene--ai" data-scene="vision" data-progress
+             data-accent="#7cf29a" data-portrait="../assets/team/hooman.webp"
+             data-face="0.34,0.15,0.66,0.50"
+             aria-labelledby="hooman-name" style="--accent: var(--ai); --accent-rgb: var(--ai-rgb)">
+      <div class="scene__sticky">
+        <canvas class="scene__canvas" aria-hidden="true"></canvas>
+        <div class="scene__captions" aria-hidden="true">
+          <div class="cap" data-from="0" data-to="0.18"><p class="cap__k">۰۲ / هوش مصنوعی</p><p class="cap__t">پیکسل خام. هنوز بی‌معنا.</p></div>
+          <div class="cap" data-from="0.18" data-to="0.38"><p class="cap__k" dir="ltr">conv1 · 3×3 · edges</p><p class="cap__t">لایه‌ی اول لبه‌ها را پیدا می‌کند.</p></div>
+          <div class="cap" data-from="0.38" data-to="0.58"><p class="cap__k" dir="ltr">conv2 … conv5 · feature maps</p><p class="cap__t">لایه‌های عمیق‌تر معنا را پیدا می‌کنند.</p></div>
+          <div class="cap" data-from="0.58" data-to="0.78"><p class="cap__k" dir="ltr">llm · describe(image)</p><p class="cap__t">بعد یک مدل زبانی توصیفش می‌کند.</p></div>
+        </div>
+        <article class="person" data-from="0.8" data-to="1.01">
+          <p class="person__k">۰۲ · هوش مصنوعی / یادگیری ماشین</p>
+          <h3 class="person__name" id="hooman-name">هومن خوشبین</h3>
+          <p class="person__bio">
+            هومن با PyTorch مدل‌هایی می‌سازد که می‌بینند، می‌خوانند و استدلال می‌کنند: بینایی ماشین،
+            یادگیری ماشین، مدل‌های زبانی بزرگ. بعد کاری را می‌کند که بیشتر دموها جا می‌اندازند:
+            بیرون آوردنشان از نوت‌بوک و رساندنشان به محصول واقعی.
+          </p>
+          <ul class="tags"><li>PyTorch</li><li>بینایی ماشین</li><li>مدل‌های زبانی</li><li>یادگیری ماشین</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 · Arshia — Algorithms scene -->
+    <section class="scene scene--cs" data-scene="algo" data-progress
+             data-accent="#ffb547" data-portrait="../assets/team/arshia.webp"
+             aria-labelledby="arshia-name" style="--accent: var(--cs); --accent-rgb: var(--cs-rgb)">
+      <div class="scene__sticky">
+        <canvas class="scene__canvas" aria-hidden="true"></canvas>
+        <div class="scene__captions" aria-hidden="true">
+          <div class="cap" data-from="0" data-to="0.25"><p class="cap__k">۰۳ / علوم کامپیوتر</p><p class="cap__t">گرافی با هزاران مسیر.</p></div>
+          <div class="cap" data-from="0.25" data-to="0.5"><p class="cap__k" dir="ltr">dijkstra · O((V + E) log V)</p><p class="cap__t">فقط یکی بهینه است. پیدایش کن.</p></div>
+          <div class="cap" data-from="0.5" data-to="0.76"><p class="cap__k">کنکور سراسری</p><p class="cap__t">رتبه‌ی ۶۱. در کل کشور.</p></div>
+        </div>
+        <article class="person" data-from="0.8" data-to="1.01">
+          <p class="person__k">۰۳ · علوم کامپیوتر</p>
+          <h3 class="person__name" id="arshia-name">عرشیا دهقان</h3>
+          <p class="person__bio">
+            عرشیا در کنکور سراسری رتبه‌ی ۶۱ کشور شد و بعد مهندسی کامپیوتر را در دانشگاه صنعتی شریف،
+            برترین دانشگاه فنی ایران، خواند. الگوریتم، ساختمان داده، تحلیل پیچیدگی: مسئله‌های سخت را
+            کوچک می‌کند.
+          </p>
+          <ul class="tags"><li>رتبه‌ی ۶۱ کنکور</li><li>مهندسی کامپیوتر شریف</li><li>الگوریتم</li><li>ساختمان داده</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== SERVICES ============================== -->
+    <section class="services wrap" id="services">
+      <header class="section-head">
+        <p class="eyebrow reveal">برای چه کارهایی سراغ ما بیایید</p>
+        <h2 class="section-title reveal">از اولین کامیت<br /><span class="muted">تا صدهزارمین کاربر.</span></h2>
+      </header>
+      <div class="cards">
+        <article class="card reveal" style="--card-accent: var(--infra)">
+          <span class="card__n">۰۱</span>
+          <h3>محصولی که زیر بار موفقیت نمی‌شکند</h3>
+          <p>محصول وب روی Django و Next.js، طراحی‌شده برای ترافیکی که برایش برنامه دارید، نه ترافیکِ امروز.</p>
+        </article>
+        <article class="card reveal" style="--card-accent: var(--ai)">
+          <span class="card__n">۰۲</span>
+          <h3>هوش مصنوعی‌ای که واقعاً به محصول می‌رسد</h3>
+          <p>بینایی ماشین، یادگیری ماشین و مدل زبانی، ساخته‌شده با PyTorch و وصل به محصول شما؛ بعد سنجیده، منتشر و پایش می‌شود، مثل هر کد دیگری.</p>
+        </article>
+        <article class="card reveal" style="--card-accent: var(--infra)">
+          <span class="card__n">۰۳</span>
+          <h3>DevOps بی‌دردسر</h3>
+          <p>بسته‌بندی با Docker، اجرا روی Kubernetes، انتشار با CI/CD. انتشار کار روزمره می‌شود و بزرگ کردن سیستم، یک تغییر در تنظیمات.</p>
+        </article>
+        <article class="card reveal" style="--card-accent: var(--cs)">
+          <span class="card__n">۰۴</span>
+          <h3>صفحه‌ی معرفی‌ای که اسکرول را نگه می‌دارد</h3>
+          <p>داستان‌های فریم‌به‌فریم که با اسکرول جلو می‌روند و محصول شما را جلوی چشم خریدار باز می‌کنند.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="contact" id="contact" data-progress>
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap contact__inner">
+        <p class="eyebrow reveal">
+          <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
+          پروژه‌ی جدید می‌پذیریم
+        </p>
+        <h2 class="contact__title reveal">چیز سختی برای ساختن دارید؟<br /><span class="line--grad">چه بهتر. شرح کار را بفرستید.</span></h2>
+        <div class="hero__cta reveal">
+          <a class="btn btn--icon" href="mailto:info@lenzi.app">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+            <span dir="ltr">info@lenzi.app</span> <span aria-hidden="true">←</span>
+          </a>
+          <a class="btn btn--ghost btn--icon" href="https://t.me/lenzi_app" target="_blank" rel="noopener">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            تلگرام · <span dir="ltr">@lenzi_app</span> <span aria-hidden="true">↖</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span class="brand__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p>© <span data-year>۲۰۲۶</span> SHA — سمیم ثنایی · هومن خوشبین · عرشیا دهقان</p>
+    <a href="#top">بازگشت به بالا ↑</a>
+  </footer>
+
+  <!-- Scripts: no build step. Utilities → scenes (self-registering) → components → engine. -->
+  <script src="../js/scene-utils.js" defer></script>
+  <script src="../js/scenes/hero.js" defer></script>
+  <script src="../js/scenes/servers.js" defer></script>
+  <script src="../js/scenes/vision.js" defer></script>
+  <script src="../js/scenes/algo.js" defer></script>
+  <script src="../js/frame-player.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

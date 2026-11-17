@@ -33,7 +33,12 @@
 
     // Pointer parallax (desktop only)
     let mx = 0.5, my = 0.5, tmx = 0.5, tmy = 0.5;
-    const onMove = (e) => { tmx = e.clientX / window.innerWidth; tmy = e.clientY / window.innerHeight; };
+    // On /fa the canvas is mirrored with CSS, so read the pointer mirrored too.
+    const rtl = document.documentElement.dir === "rtl";
+    const onMove = (e) => {
+      const x = e.clientX / window.innerWidth;
+      tmx = rtl ? 1 - x : x; tmy = e.clientY / window.innerHeight;
+    };
     if (!reduced) window.addEventListener("pointermove", onMove, { passive: true });
 
     // Static dot field, pre-rendered on resize

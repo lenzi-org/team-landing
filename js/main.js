@@ -16,8 +16,11 @@
   window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
 
+  // Numbers follow the page language: /fa gets Persian digits (۲۰۰٬۰۰۰).
+  const locale = document.documentElement.lang === "fa" ? "fa-IR" : "en-US";
+
   /* ---------------- Footer year ---------------- */
-  document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
+  document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear().toLocaleString(locale, { useGrouping: false })));
 
   /* ---------------- Reveal on scroll ---------------- */
   const revealIO = new IntersectionObserver(
@@ -38,7 +41,7 @@
   document.querySelectorAll(".reveal").forEach((el) => revealIO.observe(el));
 
   /* ---------------- Counters ---------------- */
-  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const fmt = (n) => Math.round(n).toLocaleString(locale);
   const counterIO = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -55,7 +58,7 @@
           el.textContent = fmt(to * U.ease.outExpo(k)) + (k === 1 ? suffix : "");
           if (k < 1) requestAnimationFrame(step);
         };
-        el.textContent = "0";
+        el.textContent = fmt(0);
         requestAnimationFrame(step);
       });
     },
